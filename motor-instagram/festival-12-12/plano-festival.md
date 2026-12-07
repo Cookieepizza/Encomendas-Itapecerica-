@@ -7,7 +7,7 @@ Plano de conteúdo de terça (08/12) a domingo (13/12). O anúncio já saiu em 0
 > ✅ **Confirmem antes de postar:** os R$ 31,50 incluem 1 cobertura (pode mais de uma? quanto a mais)? Quais formas de pagamento? Tem iFood ou delivery durante o festival? Há limite de unidades?
 
 **Objetivo:** encher o festival e transformar visualização em presença. O 1º festival rendeu um reel "como foi" com 28 mil visualizações, mas ninguém sabia antes. A mecânica desta vez:
-**comenta EU VOU → no sábado de manhã vocês mandam um direct lembrando.**
+**comenta EU VOU → o bot manda na hora um direct com todos os detalhes e pede para ativar o lembrete da contagem regressiva** (é o Instagram que avisa no sábado). Veja `bot-comentarios.md`.
 
 ---
 
@@ -19,7 +19,7 @@ Plano de conteúdo de terça (08/12) a domingo (13/12). O anúncio já saiu em 0
 | **Qua 09/12** | Reel 1: "testando os 3 cookies" | `story-2` com enquete de cobertura |
 | **Qui 10/12** | Reel 2: "Mas afinal, o que é scoop cookie?" | Repost do Reel 2 + caixinha de perguntas |
 | **Sex 11/12** | Reel 3: "Da última vez…" (humor/bastidor) | Bastidor do preparo + "é amanhã" |
-| **Sáb 12/12** | — (foco total em stories) | `story-3` "É HOJE" às 9h + stories ao vivo das 13h às 17h + directs para a lista EU VOU |
+| **Sáb 12/12** | — (foco total em stories) | `story-3` "É HOJE" às 9h + stories ao vivo das 13h às 17h + responder quem chamar no direct |
 | **Dom 13/12** | Reel 4: "Como foi o 2º festival" | Agradecimento + repost dos clientes |
 
 ---
@@ -39,7 +39,7 @@ Cookie quentinho + sorvete artesanal de leite em pó + a cobertura que você qui
 
 E aí, qual combinação vai ser a sua?! Conta aqui embaixo 👇🏼
 
-Comenta EU VOU que a gente te manda um lembrete no direct no sábado 🫣
+Comenta EU VOU que a gente te manda todos os detalhes no direct 🫣
 
 📅 12/12 (sábado) | 13h às 17h
 📍 Rua Carlos Gomes 741, loja 3, centro de Limeira - SP
@@ -49,7 +49,7 @@ Comenta EU VOU que a gente te manda um lembrete no direct no sábado 🫣
 
 **Stories do dia:**
 1. `story-1-salva-a-data.jpg` + **figurinha de contagem regressiva** ("Festival de Scoop Cookie", 12/12 às 13h) no espaço indicado. Quem ativa o lembrete recebe notificação no dia.
-2. Compartilhem o carrossel com o texto: "Comenta EU VOU lá que a gente te lembra 🫶🏼"
+2. Compartilhem o carrossel com o texto: "Comenta EU VOU lá que a gente te manda tudo no direct 🫶🏼"
 
 ---
 
@@ -74,7 +74,7 @@ Testes oficiais do festival de sábado feitos ✅ (alguém tinha que fazer esse 
 3 cookies x 5 coberturas = 15 combinações possíveis… Qual seria a sua?! Me conta que eu vou querer julgar 😅
 
 12/12 (sábado) | 13h às 17h | R$31,50
-Comenta EU VOU que a gente te lembra no dia 🫶🏼
+Comenta EU VOU que a gente te manda tudo no direct 🫶🏼
 
 📍 Rua Carlos Gomes 741, loja 3, Limeira - SP
 
@@ -110,7 +110,7 @@ Sábado ele é a estrela do nosso 2º festival e você ainda escolhe entre 3 mas
 Você já provou ou vai ser a sua primeira vez?! 👀
 
 📅 12/12 | 13h às 17h | R$31,50
-Comenta EU VOU que a gente te lembra 🫶🏼
+Comenta EU VOU que a gente te manda tudo no direct 🫶🏼
 📍 Rua Carlos Gomes 741, loja 3, Limeira - SP
 
 #scoopcookie #cookiecomsorvete #festival
@@ -152,18 +152,14 @@ Dessa vez nos preparamos (pelo menos achamos que sim 🫣): 3 opções de cookie
 | Horário | Story |
 |---|---|
 | 9h | `story-3-e-hoje.jpg` + contagem regressiva |
-| 9h–11h | **Direct para todo mundo que comentou EU VOU** (texto abaixo) |
+| 9h–11h | Repostar a contagem regressiva (quem ativou recebe o aviso do próprio Instagram) + responder directs |
 | 12h30 | Arrumando a loja / primeira leva de cookies saindo |
 | 13h | "ABRIMOS!" + vídeo da primeira barquinha montada |
 | A cada 30–40 min | Fila, combinações pedidas, clientes comendo (com autorização), repost de quem marcar vocês |
 | ~15h30 | "Ainda dá tempo! Até 17h" (+ aviso se alguma cobertura acabar) |
 | 17h | "ACABOU! Obrigado, Limeira 🩷" |
 
-**Direct para a lista EU VOU:**
-```
-Oiii! Passando pra lembrar que HOJE é o nosso 2º festival de scoop cookie 🤩🍪🍨
-Das 13h às 17h, na Rua Carlos Gomes 741, centro. Te esperamos!
-```
+**Por que não mandar lembrete automático para a lista no sábado:** pelas regras do Instagram, um bot só pode mandar **1 direct por comentário** (em até 7 dias) e, depois disso, só pode escrever de novo **até 24 h depois de a pessoa responder**. Quem comentou na terça não pode receber uma mensagem automática no sábado. O lembrete fica com a figurinha de contagem regressiva, que o próprio Instagram dispara.
 
 **Durante o festival, filmem para o Reel 4:** fila, montagem, close da calda, gente mordendo, vocês exaustos e felizes no fim.
 
@@ -201,7 +197,7 @@ Grande beijo, Nascha e Gabriel 🩷💚✨
 ## Checklist rápido
 - [ ] Confirmar valor, coberturas, pagamento e iFood
 - [ ] Terça: postar o carrossel + story com contagem regressiva
-- [ ] Ir anotando quem comentar EU VOU (dá para filtrar os comentários pelo app)
-- [ ] Sábado, das 9h às 11h: mandar os directs
+- [ ] Até terça: ligar o bot de comentário → direct (`bot-comentarios.md`)
+- [ ] Sábado de manhã: repostar a contagem regressiva e responder quem chamar
 - [ ] Filmar bastante no sábado para o Reel 4
 - [ ] Domingo: Reel 4 + guardar os stories do festival num **destaque "Festival"**
