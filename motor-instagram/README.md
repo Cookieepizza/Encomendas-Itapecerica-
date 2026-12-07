@@ -1,4 +1,8 @@
-# Motor de conteúdo da Cookietones
+# Motor de conteúdo da @cookienpizza_ (Cookietones)
+
+> **Comece por `analise/relatorio-instagram.md`**: é o raio-x dos 72 posts de 02/11 a 07/12/2026,
+> com o que funciona, o que não funciona e as recomendações. As instruções do projeto
+> (`instrucoes-projeto.md`) já foram ajustadas a esse estilo e a esses dados.
 
 Adaptação, para a Cookietones, do "motor de conteúdo no Claude" mostrado no vídeo
 (@brusantanna.ai). No vídeo ela descreve 6 rotinas. Aqui está cada uma, já pronta
@@ -34,6 +38,8 @@ para o seu negócio:
   WhatsApp, que não tem esse acesso, por isso a Rotina 1 usa a planilha
   `registro-diario.csv` (1 minuto por dia preenchendo).
 - O Claude não publica no Instagram por conta própria; o agendamento é feito por você.
+- Para repetir a análise do perfil (Rotina 3 com números reais), exporte os dados do
+  Instagram Insights ou peça ao Claude Code para coletar os posts públicos de novo.
 
 ## Rotina semanal sugerida (casada com a pré-venda)
 
