@@ -24,9 +24,24 @@ Plano de conteúdo de terça (08/12) a domingo (13/12). O anúncio já saiu em 0
 
 ---
 
+## ⏰ Lembrete direto no Instagram (sem sair do app)
+
+Dois recursos nativos, e vale usar os dois:
+
+1. **"Adicionar lembrete" no post do feed** (o principal). Ao postar o carrossel de terça, antes de compartilhar: role as opções abaixo de "Nova publicação" → **Adicionar lembrete** → título **"2º Festival de Scoop Cookie"**, início **sábado 12/12 às 13:00**, fim às 17:00.
+   - Aparece um **sininho** no canto de baixo do post. Quem toca recebe **3 avisos do Instagram**: 24 h antes (na aba de atividade), 15 min antes e na hora de começar (esses dois com notificação no celular).
+   - Nos posts de quarta a sexta, usem **Adicionar lembrete → escolher o evento já criado**, para todos levarem ao mesmo lembrete.
+   - O post com lembrete pode ser **compartilhado nos stories**: compartilhem com a seta "Seta para cima", com o texto "toca no sininho do post pra ser lembrado 🔔".
+   - Regras do Instagram: só para conta profissional; o post precisa ser criado pelo menos 1 h antes do evento.
+2. **Figurinha de contagem regressiva nos stories** (`story-1`). Quem toca em "Lembre-me" recebe um aviso quando a contagem zera (sábado às 13h).
+
+A página com botão para o calendário do celular (`/festival/` do site) fica como opção extra, para quem quiser o evento na agenda.
+
 ## TER 08/12 · Carrossel
 
 **Artes:** `artes/feed-1-capa.jpg` → `feed-2-como-funciona.jpg` → `feed-3-close.jpg` → `feed-4-servico.jpg`
+
+**Ao postar: ative "Adicionar lembrete"** (sábado 12/12, das 13:00 às 17:00), como explicado acima.
 
 **Legenda:**
 ```
@@ -39,6 +54,7 @@ Cookie quentinho + sorvete artesanal de leite em pó + a cobertura que você qui
 
 E aí, qual combinação vai ser a sua?! Conta aqui embaixo 👇🏼
 
+🔔 Toca no sininho aqui do post que o Instagram te lembra no sábado!
 Comenta EU VOU que a gente te manda todos os detalhes no direct 🫣
 
 📅 12/12 (sábado) | 13h às 17h
