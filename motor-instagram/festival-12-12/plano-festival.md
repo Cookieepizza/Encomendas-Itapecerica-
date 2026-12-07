@@ -31,7 +31,7 @@ Dois recursos nativos, e vale usar os dois:
 1. **"Adicionar lembrete" no post do feed** (o principal). Ao postar o carrossel de terça, antes de compartilhar: role as opções abaixo de "Nova publicação" → **Adicionar lembrete** → título **"2º Festival de Scoop Cookie"**, início **sábado 12/12 às 13:00**, fim às 17:00.
    - Aparece um **sininho** no canto de baixo do post. Quem toca recebe **3 avisos do Instagram**: 24 h antes (na aba de atividade), 15 min antes e na hora de começar (esses dois com notificação no celular).
    - Nos posts de quarta a sexta, usem **Adicionar lembrete → escolher o evento já criado**, para todos levarem ao mesmo lembrete.
-   - O post com lembrete pode ser **compartilhado nos stories**: pelo ícone de avião de papel → "Adicionar ao story", com o texto "toca no sininho do post pra ser lembrado 🔔".
+   - O post com lembrete pode ser **compartilhado nos stories**: pelo ícone de avião de papel → "Adicionar ao story". Use a arte **`artes/story-4-sininho.jpg`** como fundo: toque no ícone de imagem no canto (ou deslize para cima) e escolha a arte, depois posicione o post em cima da foto, dentro do quadro. A seta e o sininho da arte apontam para o canto de baixo do post, onde fica o sininho de verdade. Repostem na quarta e na sexta.
    - Regras do Instagram: só para conta profissional; o post precisa ser criado pelo menos 1 h antes do evento.
 2. **Figurinha de contagem regressiva nos stories** (`story-1`). Quem toca em "Lembre-me" recebe um aviso quando a contagem zera (sábado às 13h).
 
