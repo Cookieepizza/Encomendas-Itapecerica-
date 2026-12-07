@@ -175,7 +175,7 @@ Dessa vez nos preparamos (pelo menos achamos que sim 🫣): 3 opções de cookie
 | ~15h30 | "Ainda dá tempo! Até 17h" (+ aviso se alguma cobertura acabar) |
 | 17h | "ACABOU! Obrigado, Limeira 🩷" |
 
-**Por que não mandar lembrete automático para a lista no sábado:** pelas regras do Instagram, um bot só pode mandar **1 direct por comentário** (em até 7 dias) e, depois disso, só pode escrever de novo **até 24 h depois de a pessoa responder**. Quem comentou na terça não pode receber uma mensagem automática no sábado. O lembrete fica com a figurinha de contagem regressiva, que o próprio Instagram dispara.
+**Por que não mandar lembrete automático para a lista no sábado:** pelas regras do Instagram, um bot só pode mandar **1 direct por comentário** (em até 7 dias) e, depois disso, só pode escrever de novo **até 24 h depois de a pessoa responder**. Quem comentou na terça não pode receber uma mensagem automática no sábado. O lembrete fica com o sininho do post e a figurinha de contagem regressiva, que o próprio Instagram dispara.
 
 **Durante o festival, filmem para o Reel 4:** fila, montagem, close da calda, gente mordendo, vocês exaustos e felizes no fim.
 
