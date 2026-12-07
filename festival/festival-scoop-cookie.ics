@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//cookienpizza//festival//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:festival-scoop-cookie-2026-12-12@cookienpizza
+DTSTAMP:20261207T120000Z
+DTSTART:20261212T160000Z
+DTEND:20261212T200000Z
+SUMMARY:2º Festival de Scoop Cookie 🍪🍨
+LOCATION:Rua Carlos Gomes\, 741 - loja 3 - Centro\, Limeira - SP
+DESCRIPTION:Cookie quentinho + sorvete de leite em pó + cobertura (nutella
+ \, bueno\, pistache\, ovomaltine ou leitinho) por R$31\,50.\nDas 13h às 1
+ 7h.\n@cookienpizza_ no Instagram
+URL:https://gmourocastro-stack.github.io/Cookietone-Encomendas-/festival/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Amanhã tem Festival de Scoop Cookie!
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Hoje às 13h: Festival de Scoop Cookie!
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

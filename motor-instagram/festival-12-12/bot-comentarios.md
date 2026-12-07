@@ -5,7 +5,7 @@
 ## As regras do Instagram (valem para qualquer bot)
 - **1 direct automático por comentário**, enviado em até 7 dias depois do comentário.
 - Depois disso, o bot só pode mandar outra mensagem **até 24 h depois de a pessoa responder**.
-- Por isso **não dá para mandar um lembrete automático no sábado** para quem comentou na terça. O lembrete fica com a figurinha de contagem regressiva nos stories, que o próprio Instagram dispara para quem ativou.
+- Por isso **não dá para mandar um lembrete automático no sábado** para quem comentou na terça. O lembrete vem de duas formas: o link do direct, que coloca o evento com alerta no calendário do celular da pessoa (página `/festival/` do site), e a figurinha de contagem regressiva nos stories.
 - A conta precisa ser **profissional** (empresa ou criador), o que vocês já têm.
 
 ## Caminho recomendado: ferramenta pronta (funciona hoje, sem programar)
@@ -47,7 +47,8 @@ Oiii, que bom que você vem! 🤩🍪🍨
 
 🍪 cookie (tradicional, red ou trio black) + sorvete de leite em pó + cobertura (nutella, bueno, pistache, ovomaltine ou leitinho) por R$31,50
 
-Dica: ativa o lembrete na contagem regressiva dos nossos stories que o Instagram te avisa no dia 😉
+⏰ Coloca o lembrete no seu celular (1 toque):
+https://gmourocastro-stack.github.io/Cookietone-Encomendas-/festival/
 
 Qual combinação você vai querer? Me conta! 👀
 ```
