@@ -113,7 +113,7 @@ Comenta EU VOU que a gente te manda tudo no direct 🫶🏼
 | 2–8 s | Cookie quente indo para a barquinha de papel | "1. cookie quentinho, saído do forno" |
 | 8–13 s | Bolinha de sorvete de leite em pó | "2. sorvete artesanal de leite em pó" |
 | 13–19 s | Cobertura escorrendo em câmera lenta | "3. a cobertura que você escolher" |
-| 19–24 s | Colher partindo e mostrando o recheio | "R$31,50 · só sábado, das 13h às 17h" |
+| 19–24 s | Colher partindo e mostrando o recheio | "no festival: 3 cookies + 5 coberturas · sábado, 13h às 17h" |
 
 **Legenda:**
 ```
@@ -121,7 +121,7 @@ Mas afinal o que é o scoop cookie? 🤔
 
 R: é o nosso cookie servido QUENTINHO, com uma bola de sorvete artesanal de leite em pó e a cobertura que você escolher por cima… ESQUECEEEEE 🤤😮‍💨🤌🏼
 
-Sábado ele é a estrela do nosso 2º festival e você ainda escolhe entre 3 massas e 5 coberturas.
+Ele tem aqui na loja no dia a dia, mas no sábado, no nosso 2º festival, vem em versão especial: 3 massas de cookie e 5 coberturas pra você escolher 🤩
 
 Você já provou ou vai ser a sua primeira vez?! 👀
 
