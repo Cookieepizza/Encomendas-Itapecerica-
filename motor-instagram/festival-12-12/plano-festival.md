@@ -47,7 +47,7 @@ A página com botão para o calendário do celular (`/festival/` do site) fica c
 ```
 SÁBADO É DIA DE 2º FESTIVAL DE SCOOP COOKIE 🤩🍪🍨
 
-Cookie quentinho + sorvete artesanal de leite em pó + a cobertura que você quiser, tudo isso por R$31,50 🤤🤌🏼✨
+Cookie quentinho + sorvete de leite em pó + a cobertura que você quiser, tudo isso por R$31,50 🤤🤌🏼✨
 
 🍪 cookies: tradicional c/ meio amargo | red c/ chocolate branco | trio black
 🍫 coberturas: nutella | bueno | pistache | ovomaltine | leitinho
@@ -110,7 +110,7 @@ Testes oficiais do festival de sábado feitos ✅ (alguém tinha que fazer esse 
 |---|---|---|
 | 0–2 s | Close final pronto (igual à foto 1: calda escorrendo no sorvete) | "mas afinal, o que é scoop cookie?" |
 | 2–8 s | Cookie quente indo para a barquinha de papel | "1. cookie quentinho, saído do forno" |
-| 8–13 s | Bolinha de sorvete de leite em pó | "2. sorvete artesanal de leite em pó" |
+| 8–13 s | Bolinha de sorvete de leite em pó | "2. sorvete de leite em pó" |
 | 13–19 s | Cobertura escorrendo em câmera lenta | "3. a cobertura que você escolher" |
 | 19–24 s | Colher partindo e mostrando o recheio | "no festival: 3 cookies + 5 coberturas · sábado, 13h às 17h" |
 
@@ -118,7 +118,7 @@ Testes oficiais do festival de sábado feitos ✅ (alguém tinha que fazer esse 
 ```
 Mas afinal o que é o scoop cookie? 🤔
 
-R: é o nosso cookie servido QUENTINHO, com uma bola de sorvete artesanal de leite em pó e a cobertura que você escolher por cima, tudo bem quentinho e derretendo 🤤😮‍💨🤌🏼
+R: é o nosso cookie servido QUENTINHO, com uma bola de sorvete de leite em pó e a cobertura que você escolher por cima, tudo bem quentinho e derretendo 🤤😮‍💨🤌🏼
 
 Ele tem aqui na loja no dia a dia, mas no sábado, no nosso 2º festival, vem em versão especial: 3 massas de cookie e 5 coberturas pra você escolher 🤩
 
@@ -149,7 +149,7 @@ Você já provou ou vai ser a sua primeira vez?! 👀
 ```
 Da última vez vocês acabaram com tudo e a gente ficou só olhando rsss 🙃
 
-Dessa vez nos preparamos (pelo menos achamos que sim 🫣): 3 opções de cookie, 5 coberturas e sorvete de leite em pó feito aqui.
+Dessa vez nos preparamos (pelo menos achamos que sim 🫣): 3 opções de cookie, 5 coberturas e MUITO sorvete de leite em pó.
 
 É AMANHÃ, das 13h às 17h. Quem vem?! 👇🏼
 
