@@ -99,6 +99,7 @@ Testes oficiais do festival de sábado feitos ✅ (alguém tinha que fazer esse 
 **Stories do dia:**
 - `story-2-enquete.jpg` + **figurinha de enquete**: 2 opções por story. Story A: "Nutella × Pistache". Story B: "Bueno × Ovomaltine". Story C: "Leitinho × Os dois juntos 🫣".
 - À noite: print do resultado. "Pistache ganhou de lavada 👀" (usem o resultado real).
+- Artes prontas em `stories-quarta-09-12/` (1 faltam 3 dias, 2–4 enquetes por round, 5 sininho, 6 resultado da noite) e o passo a passo em `stories-quarta-09-12/O-QUE-POSTAR.txt`.
 
 ---
 
