@@ -117,8 +117,14 @@ dialog::backdrop{background:rgba(40,4,6,.6)}
 .lines{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-variant-numeric:tabular-nums;font-size:.92rem}
 .lines li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #d9b98f;padding-bottom:6px}
 .lines li.disc{color:#17616a;font-weight:600}
-.lines li .nm{flex:1;min-width:0}
-.lines li .rt{display:flex;align-items:center;gap:8px;flex:none}
+.lines li.item{flex-direction:column;gap:6px}
+.lines li .nm{min-width:0;font-weight:600}
+.lines li .rt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lines li .rt .val{margin-left:auto;font-weight:600}
+.qty{display:flex;align-items:center;border:1px solid #d9b98f;border-radius:999px;background:#fffaf2;overflow:hidden}
+.qty button{width:34px;height:32px;border:0;background:transparent;color:#a3161d;font-size:1.15rem;font-weight:700;cursor:pointer}
+.qty button:hover{background:#f6e2c4}
+.qty output{min-width:24px;text-align:center;font-weight:700}
 .del{border:1px solid #d9b98f;background:#fffaf2;color:#a3161d;font:600 .78rem var(--body);border-radius:999px;padding:3px 10px;cursor:pointer}
 .del:hover{background:#a3161d;color:#fff}
 .total{display:flex;justify-content:space-between;font-weight:700;font-size:1.12rem}
@@ -395,7 +401,10 @@ const dlg=document.getElementById("dlg");
 function fillSheet(){
   const {it,sub,desc,total,hasCookie}=totals();
   document.getElementById("lines").innerHTML =
-    it.map(p=>`<li><span class="nm">${p.q}× ${p.name}</span><span class="rt">${brl(p.q*p.price)}<button type="button" class="del" data-del="${p.id}" aria-label="Excluir ${p.name} do pedido">Excluir</button></span></li>`).join("") +
+    it.map(p=>`<li class="item"><span class="nm">${p.name}</span><span class="rt">
+      <span class="qty"><button type="button" data-chg="${p.id}" data-d="-1" aria-label="Tirar 1 ${p.name}">−</button><output aria-live="polite">${p.q}</output><button type="button" data-chg="${p.id}" data-d="1" aria-label="Pôr mais 1 ${p.name}">+</button></span>
+      <span class="val">${brl(p.q*p.price)}</span>
+      <button type="button" class="del" data-del="${p.id}" aria-label="Excluir ${p.name} do pedido">Excluir</button></span></li>`).join("") +
     (desc?`<li class="disc"><span>7% off nos cookietones</span><span>− ${brl(desc)}</span></li>`:"");
   document.getElementById("total").textContent = brl(total);
   document.getElementById("sinal").textContent = `Sinal de 50% para confirmar: ${brl(Math.round(total*50)/100)}`;
@@ -428,11 +437,15 @@ form.addEventListener("submit",e=>e.preventDefault());
 document.getElementById("open").addEventListener("click",()=>{ fillSheet(); err.hidden=true; refresh(); dlg.showModal(); });
 document.getElementById("close").addEventListener("click",()=>dlg.close());
 document.getElementById("lines").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-del]"); if(!b) return;
-  const p=byId[b.dataset.del]; delete cart[p.id]; save(); renderCat(p.cat); renderBar();
+  const c=e.target.closest("button[data-chg]"), b=e.target.closest("button[data-del]"); if(!c && !b) return;
+  const p=byId[(c||b).dataset.chg||(c||b).dataset.del], min=p.min||1;
+  if(b) delete cart[p.id];
+  else { const d=Number(c.dataset.d), q=(cart[p.id]||0)+d; if(q<min) delete cart[p.id]; else cart[p.id]=q; }
+  save(); renderCat(p.cat); renderBar();
   if(!totals().n){ dlg.close(); return; }
   fillSheet(); refresh();
-  const next=document.querySelector("#lines button[data-del]"); next && next.focus();
+  const same=c && document.querySelector(`#lines button[data-chg="${p.id}"][data-d="${c.dataset.d}"]`);
+  const next=same || document.querySelector("#lines button[data-chg]"); next && next.focus();
 });
 
 /* fotos que passam sozinhas na capa */
