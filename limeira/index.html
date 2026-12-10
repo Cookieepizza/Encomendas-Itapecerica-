@@ -149,6 +149,7 @@ dialog::backdrop{background:rgba(40,4,6,.6)}
 .total{display:flex;justify-content:space-between;font-weight:700;font-size:1.12rem}
 .sinal{font-size:.85rem;color:#6b3a33;margin:-6px 0 0}
 label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.hint{font-weight:400;color:#6b3a33;font-size:.8rem}
 input,select,textarea{font:inherit;font-weight:400;color:#3b1410;background:#fffaf2;border:1px solid #d9b98f;border-radius:10px;padding:10px 12px;width:100%}
 textarea{min-height:64px;resize:vertical}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
@@ -178,6 +179,7 @@ footer a{color:var(--ink);font-weight:700}
       <div class="pill">
         <b>Datas disponíveis</b>
         <span id="agenda-txt"></span>
+        <span id="agenda-ct"></span>
         <span class="status" id="status"></span>
       </div>
       <div class="links">
@@ -230,7 +232,8 @@ footer a{color:var(--ink);font-weight:700}
       <label class="opt"><input type="radio" name="receb" id="rec-retirada" value="Retirada" checked><span>Retirada<small>Combinamos o horário pelo WhatsApp.</small></span></label>
       <label class="opt"><input type="radio" name="receb" id="rec-entrega" value="Entrega por Uber/99 (solicitado por mim)"><span>Entrega por Uber/99 carro<small>Você solicita a corrida no dia combinado.</small></span></label>
     </fieldset>
-    <label for="data">Data<select id="data" name="data" required></select></label>
+    <label for="data" id="lb-data"><span id="tt-data">Data</span><select id="data" name="data" required></select></label>
+    <label for="data-ct" id="lb-data-ct" hidden><span>Data dos cookietones</span><small class="hint" id="hint-ct"></small><select id="data-ct" name="data-ct"></select></label>
     <fieldset>
       <legend>Forma de pagamento</legend>
       <label class="opt"><input type="radio" name="pag" id="pag-pix" value="Pix" checked><span>Pix<small>Enviamos a chave Pix pelo WhatsApp.</small></span></label>
@@ -249,8 +252,11 @@ footer a{color:var(--ink);font-weight:700}
 const WHATSAPP = "5511912271378";
 const AGENDA = {
   encomendasAte: "2026-12-20",              // último dia para fazer encomendas
-  datas: ["2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23"],
+  entregaAte: "2026-12-23",                 // último dia de entrega/retirada
   fechados: [1,2],                          // dias da semana em que a loja fecha (0=dom, 1=seg, 2=ter...)
+  // Cookietones são produzidos sob encomenda: retirada só a partir da próxima quarta (diaInicio=3),
+  // numa janela de 5 dias (quarta a domingo). Os demais produtos: a partir do dia seguinte.
+  cookietone: { diaInicio: 3, dias: 5 },
   texto: "Encomendas abertas até 20/12 · entrega até 23/12, exceto segundas e terças (vagas limitadas por dia)"
 };
 const DESCONTO_COOKIETONES = { minimo: 10, pct: 7 };   // pedidos a partir de 10 cookietones ganham 7% off nos cookietones
@@ -414,7 +420,8 @@ function totals(){
   const ctV = it.filter(p=>p.cat==="cookietones").reduce((s,p)=>s+p.q*p.price,0);
   const desc = ctQ>=DESCONTO_COOKIETONES.minimo ? Math.round(ctV*DESCONTO_COOKIETONES.pct)/100 : 0;
   const hasCookie = it.some(p=>p.cat==="cookies");
-  return {it,n,sub,desc,total:sub-desc,hasCookie};
+  const hasCT = it.some(p=>p.cat==="cookietones"), hasOther = it.some(p=>p.cat!=="cookietones");
+  return {it,n,sub,desc,total:sub-desc,hasCookie,hasCT,hasOther};
 }
 function renderBar(){
   const {n,total}=totals();
@@ -428,19 +435,37 @@ const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m
 const fmtDate = x => `${DIAS[x.getDay()]}, ${x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}`;
 const hoje = (()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());})();
 const aberto = hoje <= parse(AGENDA.encomendasAte);
-const datas = AGENDA.datas.map(parse).filter(d=>d>hoje && !AGENDA.fechados.includes(d.getDay()));
+const addDays = (d,n) => new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmtShort = x => x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+const fim = parse(AGENDA.entregaAte);
+const abertoNoDia = d => !AGENDA.fechados.includes(d.getDay()) && d<=fim;
+/* demais produtos: a partir de amanhã (nunca no mesmo dia); datas passadas somem sozinhas */
+const datas = []; for(let d=addDays(hoje,1); d<=fim; d=addDays(d,1)) if(abertoNoDia(d)) datas.push(d);
+/* cookietones: a partir da próxima quarta (estritamente depois de hoje), janela de 5 dias */
+const datasCT = (()=>{
+  const ini = addDays(hoje, ((AGENDA.cookietone.diaInicio - hoje.getDay() + 7) % 7) || 7);
+  const r = []; for(let i=0;i<AGENDA.cookietone.dias;i++){ const d=addDays(ini,i); if(abertoNoDia(d)) r.push(d); }
+  return r;
+})();
+const textoCT = !datasCT.length ? "sem datas disponíveis para este pedido"
+  : datasCT.length===1 ? `retirada em ${fmtShort(datasCT[0])}`
+  : `retirada de ${fmtShort(datasCT[0])} a ${fmtShort(datasCT[datasCT.length-1])}`;
 document.getElementById("agenda-txt").textContent = AGENDA.texto;
+document.getElementById("agenda-ct").textContent = aberto ? `Cookietones (feitos sob encomenda): ${textoCT}` : "";
+const secP = document.querySelector("#cookietones .sec-head p");
+if(aberto && secP) secP.insertAdjacentHTML("beforeend", ` <strong>Feitos sob encomenda:</strong> ${textoCT}.`);
 document.getElementById("status").textContent = aberto && datas.length
   ? "Encomendas abertas"
   : "Encomendas encerradas. Fale com a gente pelo WhatsApp.";
-document.getElementById("data").innerHTML = datas.length
-  ? datas.map(d=>`<option>${fmtDate(d)}</option>`).join("")
-  : `<option value="">Sem datas disponíveis</option>`;
+const opts = l => l.length ? l.map(d=>`<option>${fmtDate(d)}</option>`).join("") : `<option value="">Sem datas disponíveis</option>`;
+document.getElementById("data").innerHTML = opts(datas);
+document.getElementById("data-ct").innerHTML = opts(datasCT);
+document.getElementById("hint-ct").textContent = "Cookietones são feitos sob encomenda e só ficam prontos a partir de quarta.";
 
 /* pedido */
 const dlg=document.getElementById("dlg");
 function fillSheet(){
-  const {it,sub,desc,total,hasCookie}=totals();
+  const {it,sub,desc,total,hasCookie,hasCT,hasOther}=totals();
   document.getElementById("lines").innerHTML =
     it.map(p=>`<li class="item"><span class="nm">${p.name}</span><span class="rt">
       <span class="qty"><button type="button" data-chg="${p.id}" data-d="-1" aria-label="Tirar 1 ${p.name}">−</button><output aria-live="polite">${p.q}</output><button type="button" data-chg="${p.id}" data-d="1" aria-label="Pôr mais 1 ${p.name}">+</button></span>
@@ -450,9 +475,12 @@ function fillSheet(){
   document.getElementById("total").textContent = brl(total);
   document.getElementById("sinal").textContent = `Sinal de 50% para confirmar: ${brl(Math.round(total*50)/100)}`;
   document.getElementById("saquinho").closest("label").hidden = !hasCookie;
+  document.getElementById("lb-data").hidden = !hasOther;
+  document.getElementById("lb-data-ct").hidden = !hasCT;
+  document.getElementById("tt-data").textContent = hasCT && hasOther ? "Data dos demais itens" : "Data";
 }
 function waLink(){
-  const {it,sub,desc,total,hasCookie}=totals();
+  const {it,sub,desc,total,hasCookie,hasCT,hasOther}=totals();
   const v = id => document.getElementById(id).value.trim();
   const radio = n => document.querySelector(`input[name="${n}"]:checked`).value;
   const msg = [
@@ -464,7 +492,8 @@ function waLink(){
     `Total: ${brl(total)}`,
     `Nome: ${v("nome")}`,
     `${radio("receb")}`,
-    `Data: ${v("data")}`,
+    ...(hasCT ? [`Data${hasOther?" dos cookietones":""}: ${v("data-ct")}`] : []),
+    ...(hasOther || !hasCT ? [`Data${hasCT?" dos demais itens":""}: ${v("data")}`] : []),
     `Pagamento: ${radio("pag")}`,
     ...(hasCookie && document.getElementById("saquinho").checked ? ["Embalar os cookies como lembrancinha (saquinho)"] : []),
     ...(v("obs")?[`Obs.: ${v("obs")}`]:[])
@@ -509,7 +538,10 @@ slideshow(document.getElementById("slides"),
 slideshow(document.getElementById("slides-cookies"), PRODUCTS.filter(p=>p.cat==="cookies"));
 send.addEventListener("click",e=>{
   let msg="";
-  if(!aberto || !datas.length) msg="As encomendas para Limeira estão encerradas. Fale com a gente pelo WhatsApp (11) 91227-1378.";
+  const t = totals();
+  if(aberto && t.hasCT && !datasCT.length) msg="Não há datas disponíveis para cookietones neste pedido. Fale com a gente pelo WhatsApp (11) 91227-1378.";
+  else if(aberto && t.hasOther && !datas.length) msg="Não há datas disponíveis. Fale com a gente pelo WhatsApp (11) 91227-1378.";
+  else if(!aberto) msg="As encomendas para Limeira estão encerradas. Fale com a gente pelo WhatsApp (11) 91227-1378.";
   else if(!document.getElementById("nome").value.trim()) msg="Informe seu nome para enviarmos o pedido.";
   if(msg){ e.preventDefault(); err.textContent=msg; err.hidden=false; if(aberto) document.getElementById("nome").focus(); return; }
   err.hidden=true; send.href=waLink();
