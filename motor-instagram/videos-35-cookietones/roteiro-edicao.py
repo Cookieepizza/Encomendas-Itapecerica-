@@ -114,3 +114,28 @@ if 'C' in which:
         dict(src='IMG_8089.MOV',ss=0,dur=580,speed=160),
         dict(src='IMG_8090.MOV',ss=0,dur=13,speed=1.4,cards=[(C('C_end1.png'),0,3),(C('C_end2.png'),3,9.3)])]
     render('Opcao-C-quanto-tempo-leva',Cs,audio=False,clock=True)
+
+if 'D' in which:
+    t=lambda s,n: card([(s,56,XB)],C(n),y=300)
+    card([("bora finalizar e embalar",62,XB),("35 COOKIETONES",104,BLK),("comigo?",62,XB)],C('D_hook.png'),y=280)
+    t("primeiro, as bandejas",'D_1.png'); t("um por um no lugar",'D_2.png')
+    t("pistache por cima (sem dó)",'D_3.png'); t("olha esse topo",'D_4.png')
+    t("agora os de chocolate",'D_5.png'); t("gota por gota",'D_6.png')
+    t("embalando os 35",'D_7.png'); t("tag de Boas festas em cada um",'D_8.png')
+    t("pesa e finaliza um por um",'D_9.png'); t("e esse vermelho aqui...",'D_10.png')
+    t("laço nas caixas",'D_11.png')
+    card([("pronto pra virar presente",58,XB),("qual você levaria?",58,XB)],C('D_end.png'),y=300,style='choc')
+    D=[dict(src='IMG_8090.MOV',ss=0,dur=3.5,speed=1.5,cards=[(C('D_hook.png'),0,2.33)]),
+       dict(src='IMG_8076.MOV',ss=0,dur=22,speed=11,cards=[(C('D_1.png'),0,2)]),
+       dict(src='IMG_8069.MOV',ss=30,dur=80,speed=20,cards=[(C('D_2.png'),0,4)]),
+       dict(src='IMG_8078.MOV',ss=48,dur=52,speed=10,cards=[(C('D_3.png'),0,5.2)]),
+       dict(src='IMG_8086.MOV',ss=71,dur=6,speed=1.5,cards=[(C('D_4.png'),0,4)]),
+       dict(src='IMG_8082.MOV',ss=40,dur=40,speed=13,cards=[(C('D_5.png'),0,3)]),
+       dict(src='IMG_6742.MOV',ss=2,dur=12,speed=3,cards=[(C('D_6.png'),0,4)]),
+       dict(src='IMG_8085.MOV',ss=10,dur=180,speed=60,cards=[(C('D_7.png'),0,3)]),
+       dict(src='IMG_8087.MOV',ss=20,dur=16,speed=4,cards=[(C('D_8.png'),0,4)]),
+       dict(src='IMG_8089.MOV',ss=60,dur=75,speed=25,cards=[(C('D_9.png'),0,3)]),
+       dict(src='IMG_8089.MOV',ss=139,dur=7,speed=1.5,cards=[(C('D_10.png'),0,4.6)]),
+       dict(src='IMG_8083.MOV',ss=15,dur=66,speed=17,cards=[(C('D_11.png'),0,3.8)]),
+       dict(src='IMG_8090.MOV',ss=6,dur=7,speed=1.2,cards=[(C('D_end.png'),1.0,5.8)])]
+    render('Opcao-D-estilo-de-voces-melhorado',D,audio=False)
