@@ -234,14 +234,14 @@ const AGENDA = {
           "2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"],
   texto: "Encomendas até 29/12 · entrega ou retirada 15 a 17/12 e 24 a 31/12 (vagas limitadas por dia)"
 };
-const DESCONTO_COOKIETONES = { minimo: 10, pct: 7 };   // pedidos a partir de 10 cookietones ganham 7% off nos cookietones
+const DESCONTO_COOKIETONES = { minimo: 10, pct: 0 };   // desconto desligado (pct: 0)
 /* =================================================================== */
 
 const CATS = [
   {id:"sobremesas", title:"Sobremesas", note:"Tamanho família para as comemorações"},
   {id:"lembrancinhas", title:"Lembrancinhas", note:"Para presentear no Natal."},
   {id:"cookietones", title:"Cookietones",
-   note:"Cookie em forma de panetone, recheado até o topo.", promo:"Pedidos a partir de 10 cookietones ganham 7% off"},
+   note:"Cookie em forma de panetone, recheado até o topo."},
   {id:"cookies", title:"Cookies", note:"Cookies de apx.95g, também embalamos como lembrancinha (escolha no fim do pedido)"},
   {id:"bologelado", title:"Bolo gelado", note:"Fatias individuais de aprox. 110 a 120g."},
   {id:"geladinhos", title:"Geladinho", note:"Geladinhos em vários sabores."}

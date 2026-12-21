@@ -259,14 +259,14 @@ const AGENDA = {
   cookietone: { diaInicio: 3, dias: 5 },
   texto: "Encomendas abertas até 20/12 · entrega até 23/12, exceto segundas e terças (vagas limitadas por dia)"
 };
-const DESCONTO_COOKIETONES = { minimo: 10, pct: 7 };   // pedidos a partir de 10 cookietones ganham 7% off nos cookietones
+const DESCONTO_COOKIETONES = { minimo: 10, pct: 0 };   // desconto desligado (pct: 0)
 /* =================================================================== */
 
 const CATS = [
   {id:"sobremesas", title:"Sobremesas", note:"Tamanho família para as comemorações"},
   {id:"lembrancinhas", title:"Lembrancinhas e cookies", extra:"cookies", note:"Para presentear no Natal."},
   {id:"cookietones", title:"Cookietones",
-   note:"Cookie em forma de panetone, recheado até o topo.", promo:"Pedidos a partir de 10 cookietones ganham 7% off"}
+   note:"Cookie em forma de panetone, recheado até o topo."}
 ];
 const COOKIES_NOTE = "Cookies de apx.95g, também embalamos como lembrancinha (escolha no fim do pedido). Toque no cookie para ver as opções e adicionar.";
 const ORDER = CATS.flatMap(c=>[c.id,...(c.extra?[c.extra]:[])]);
