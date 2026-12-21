@@ -9,7 +9,10 @@ OUT=sys.argv[1]
 FD='/usr/share/fonts/opentype/inter/'
 BLK=ImageFont.truetype(FD+'InterDisplay-Black.otf',76)
 XB=ImageFont.truetype(FD+'InterDisplay-ExtraBold.otf',52)
-durs=[2.05,3.26,3.63,2.12,1.97,2.89]; gap=0.25; t=0.2; starts=[]
+import subprocess as sp
+voice=sys.argv[2]
+VF=(lambda i:'/tmp/claude-0/s/040840960250/scratchpad/voz/voz_%d.wav'%i) if voice=='human' else (lambda i:TTS+f'{voice}_{i}.wav')
+durs=[float(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',VF(i)])) for i in range(6)]; gap=0.3; t=0.2; starts=[]
 for d in durs: starts.append(round(t,2)); t+=d+gap
 END=round(t+0.6,2)
 # text cards: (lines, t0, t1)
@@ -38,7 +41,8 @@ cards=[]
 for i,l in enumerate(TX):
     p=W+f'card{i}.png'; card(l,p); cards.append((p,bounds[i],bounds[i+1]))
 # shots: (src, ss, out_dur)
-cuts=[0,2.4,4.3,6.1,8.0,9.9,12.3,14.5,END]
+b=[0]+[x-0.05 for x in starts[1:]]+[END]
+cuts=[0,b[1],(b[1]+b[2])/2,b[2],(b[2]+b[3])/2,b[3],b[4],b[5],END]
 src=[(C1,1.0),(C6,3.0),(C6,11.0),(C6,19.5),(C6,27.0),(C6,33.5),(C1,5.0),(C1,9.5)]
 inputs=[];fl=[]
 for i,((s,ss),a,b) in enumerate(zip(src,cuts,cuts[1:])):
@@ -50,9 +54,9 @@ last='bg'
 for j,(p,a,b) in enumerate(cards):
     inputs+=['-i',p]
     fl.append(f"[{last}][{n+j}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[o{j}]"); last=f'o{j}'
-voice=sys.argv[2]; k0=n+len(cards)
+k0=n+len(cards)
 for i,s in enumerate(starts):
-    inputs+=['-i',TTS+f'{voice}_{i}.wav']
+    inputs+=['-i',VF(i)]
     fl.append(f"[{k0+i}:a]aresample=48000,adelay={int(s*1000)}:all=1[a{i}]")
 fl.append(''.join(f'[a{i}]' for i in range(len(starts)))+f"amix=inputs={len(starts)}:normalize=0,apad,atrim=0:{END},acompressor=threshold=-18dB:ratio=3,loudnorm=I=-15:TP=-1.5[aout]")
 cmd=['ffmpeg','-v','error','-y']+inputs+['-filter_complex',';'.join(fl),'-map',f'[{last}]','-map','[aout]','-t',str(END),'-c:v','libx264','-crf','19','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart',OUT]
