@@ -7,8 +7,8 @@ TTS='/tmp/claude-0/s/040840960250/scratchpad/tts/'
 W='/tmp/claude-0/s/040840960250/scratchpad/itap/wk/'
 OUT=sys.argv[1]
 FD='/usr/share/fonts/opentype/inter/'
-BLK=ImageFont.truetype(FD+'InterDisplay-Black.otf',96)
-XB=ImageFont.truetype(FD+'InterDisplay-ExtraBold.otf',70)
+BLK=ImageFont.truetype(FD+'InterDisplay-Black.otf',76)
+XB=ImageFont.truetype(FD+'InterDisplay-ExtraBold.otf',52)
 durs=[2.05,3.26,3.63,2.12,1.97,2.89]; gap=0.25; t=0.2; starts=[]
 for d in durs: starts.append(round(t,2)); t+=d+gap
 END=round(t+0.6,2)
@@ -26,10 +26,10 @@ def card(lines,path):
     hs=[];ws=[]
     for s,f in lines:
         b=d.textbbox((0,0),s,font=f); ws.append(b[2]-b[0]); hs.append(f.size*1.12)
-    H=sum(hs)+90; Wd=max(max(ws)+120,940)
-    y0=960-H/2; x0=540-Wd/2
-    d.rounded_rectangle([x0,y0,x0+Wd,y0+H],radius=46,fill=CH+(240,))
-    y=y0+45
+    H=sum(hs)+60; Wd=max(ws)+90
+    y0=250; x0=540-Wd/2
+    d.rounded_rectangle([x0,y0,x0+Wd,y0+H],radius=36,fill=CH+(240,))
+    y=y0+30
     for (s,f),w,h in zip(lines,ws,hs):
         col=(255,255,255) if f is BLK else (233,163,182)
         d.text((540-w/2,y-f.size*0.12),s,font=f,fill=col); y+=h
