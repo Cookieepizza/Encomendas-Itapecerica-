@@ -463,14 +463,14 @@ const datasCT = mesmoDiaOk ? [hoje] : (()=>{
   const r = []; for(let i=0;i<AGENDA.cookietone.dias;i++){ const d=addDays(ini,i); if(abertoNoDia(d)) r.push(d); }
   return r;
 })();
-const textoCT = mesmoDiaOk ? `à pronta entrega, retirada hoje até ${AGENDA.horaLimite}h`
+const textoCT = mesmoDiaOk ? `à pronta entrega, pedidos até ${AGENDA.horaLimite}h`
   : !datasCT.length ? "sem datas disponíveis para este pedido"
   : datasCT.length===1 ? `retirada em ${fmtShort(datasCT[0])}`
   : `retirada de ${fmtShort(datasCT[0])} a ${fmtShort(datasCT[datasCT.length-1])}`;
 document.getElementById("agenda-txt").textContent = AGENDA.texto;
 document.getElementById("agenda-ct").textContent = aberto ? (mesmoDiaOk ? `Cookietones ${textoCT}` : `Cookietones (feitos sob encomenda): ${textoCT}`) : "";
 const secP = document.querySelector("#cookietones .sec-head p");
-if(aberto && secP) secP.insertAdjacentHTML("beforeend", (mesmoDiaOk ? ` <strong>À pronta entrega hoje: retirada até ${AGENDA.horaLimite}h.</strong>` : ` <strong>Feitos sob encomenda:</strong> ${textoCT}.`));
+if(aberto && secP) secP.insertAdjacentHTML("beforeend", (mesmoDiaOk ? ` <strong>À pronta entrega hoje: pedidos até ${AGENDA.horaLimite}h.</strong>` : ` <strong>Feitos sob encomenda:</strong> ${textoCT}.`));
 document.getElementById("status").textContent = aberto && datas.length
   ? "Encomendas abertas"
   : "Encomendas encerradas. Fale com a gente pelo WhatsApp.";
@@ -478,7 +478,7 @@ const optTxt = d => +d===+hoje ? `Hoje, ${fmtDate(d)} (retirada até ${AGENDA.ho
 const opts = l => l.length ? l.map(d=>`<option>${optTxt(d)}</option>`).join("") : `<option value="">Sem datas disponíveis</option>`;
 document.getElementById("data").innerHTML = opts(datas);
 document.getElementById("data-ct").innerHTML = opts(datasCT);
-document.getElementById("hint-ct").textContent = mesmoDiaOk ? "Cookietones à pronta entrega: retirada hoje." : "Cookietones são feitos sob encomenda e só ficam prontos a partir de quarta.";
+document.getElementById("hint-ct").textContent = mesmoDiaOk ? `Cookietones à pronta entrega: pedidos até ${AGENDA.horaLimite}h.` : "Cookietones são feitos sob encomenda e só ficam prontos a partir de quarta.";
 
 /* pedido */
 const dlg=document.getElementById("dlg");
