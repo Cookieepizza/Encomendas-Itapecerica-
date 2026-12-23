@@ -251,13 +251,15 @@ footer a{color:var(--ink);font-weight:700}
 /* ================= CONFIGURAÇÃO (é só editar aqui) ================= */
 const WHATSAPP = "5511912271378";
 const AGENDA = {
-  encomendasAte: "2026-12-20",              // último dia para fazer encomendas
+  encomendasAte: "2026-12-23",              // último dia para fazer encomendas
+  horaLimite: 18,                           // no último dia, pedidos e retiradas só até esta hora
+  mesmoDia: "2026-12-23",                   // neste dia aceita pedido para retirar no próprio dia (até horaLimite)
   entregaAte: "2026-12-23",                 // último dia de entrega/retirada
   fechados: [1,2],                          // dias da semana em que a loja fecha (0=dom, 1=seg, 2=ter...)
   // Cookietones são produzidos sob encomenda: retirada só a partir da próxima quarta (diaInicio=3),
   // numa janela de 5 dias (quarta a domingo). Os demais produtos: a partir do dia seguinte.
   cookietone: { diaInicio: 3, dias: 5 },
-  texto: "Encomendas abertas até 20/12 · entrega até 23/12, exceto segundas e terças (vagas limitadas por dia)"
+  texto: "Peça hoje e retire hoje (23/12) até as 18h"
 };
 const DESCONTO_COOKIETONES = { minimo: 10, pct: 0 };   // desconto desligado (pct: 0)
 /* =================================================================== */
@@ -441,13 +443,17 @@ const DIAS=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
 const fmtDate = x => `${DIAS[x.getDay()]}, ${x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}`;
 const hoje = (()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());})();
-const aberto = hoje <= parse(AGENDA.encomendasAte);
+const agora = new Date();
+const limiteDia = d => new Date(d.getFullYear(),d.getMonth(),d.getDate(),AGENDA.horaLimite||24);
+const aberto = agora < limiteDia(parse(AGENDA.encomendasAte));
+/* pedido para o próprio dia: só no dia "mesmoDia" e antes da hora limite */
+const mesmoDiaOk = AGENDA.mesmoDia && +parse(AGENDA.mesmoDia)===+hoje && agora < limiteDia(hoje);
 const addDays = (d,n) => new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const fmtShort = x => x.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
 const fim = parse(AGENDA.entregaAte);
 const abertoNoDia = d => !AGENDA.fechados.includes(d.getDay()) && d<=fim;
 /* demais produtos: a partir de amanhã (nunca no mesmo dia); datas passadas somem sozinhas */
-const datas = []; for(let d=addDays(hoje,1); d<=fim; d=addDays(d,1)) if(abertoNoDia(d)) datas.push(d);
+const datas = []; for(let d=addDays(hoje,mesmoDiaOk?0:1); d<=fim; d=addDays(d,1)) if(abertoNoDia(d)) datas.push(d);
 /* cookietones: a partir da próxima quarta (estritamente depois de hoje), janela de 5 dias */
 const datasCT = (()=>{
   const ini = addDays(hoje, ((AGENDA.cookietone.diaInicio - hoje.getDay() + 7) % 7) || 7);
@@ -464,7 +470,8 @@ if(aberto && secP) secP.insertAdjacentHTML("beforeend", ` <strong>Feitos sob enc
 document.getElementById("status").textContent = aberto && datas.length
   ? "Encomendas abertas"
   : "Encomendas encerradas. Fale com a gente pelo WhatsApp.";
-const opts = l => l.length ? l.map(d=>`<option>${fmtDate(d)}</option>`).join("") : `<option value="">Sem datas disponíveis</option>`;
+const optTxt = d => +d===+hoje ? `Hoje, ${fmtDate(d)} (retirada até ${AGENDA.horaLimite}h)` : fmtDate(d);
+const opts = l => l.length ? l.map(d=>`<option>${optTxt(d)}</option>`).join("") : `<option value="">Sem datas disponíveis</option>`;
 document.getElementById("data").innerHTML = opts(datas);
 document.getElementById("data-ct").innerHTML = opts(datasCT);
 document.getElementById("hint-ct").textContent = "Cookietones são feitos sob encomenda e só ficam prontos a partir de quarta.";
